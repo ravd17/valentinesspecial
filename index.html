@@ -8,6 +8,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
+                cell.style.pointerEvents = 'auto';
+                cell.removeEventListener('click', handleTicTacToeClick);
+                cell.addEventListener('click', handleTicTacToeClick, { once: false });
             --primary-purple: #6a0dad;
             --secondary-purple: #9b59b6;
             --light-purple: #bb8fce;
@@ -399,7 +402,8 @@
         function initTicTacToe() {
             const cells = document.querySelectorAll('.cell');
             cells.forEach(cell => {
-                cell.addEventListener('click', handleTicTacToeClick);
+                cell.addEventListener('click', handleTicTacToeClick, { once: false });
+                cell.style.pointerEvents = 'auto';
             });
         }
         
